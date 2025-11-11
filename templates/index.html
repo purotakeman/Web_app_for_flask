@@ -1,0 +1,38 @@
+<!-- 
+学んだこと
+・{#{% %}:forループのような処理や命令を記述する際に使用する。
+・{{ }}:変数の中身(データ) を表示する際に使用する #}
+-->
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+</head>
+<body>
+    <title>{{title}}</title>
+    <h1>{{ title }}</h1>
+    <form action="/create" method="POST">
+        <input type="text" name="content" placeholder="新しいタスクを入力" required>
+        <button type="submit">追加</button>
+    </form>
+
+    <hr>
+
+    <h2>今日のToDoリスト</h2>
+
+    <ul>
+        {% for todo in todos %}
+        <li>{{ todo.content }} <!-- {{ todo.content }}と書かれているのは、データベースから読みだされたtodo(タスクのデータ)の中から、content(タスクの内容)という項目だけを取り出して表示するため -->
+
+            <a href="/delete/{{ todo.id }}">
+                <button type="button">削除</button>
+            </a>
+
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
